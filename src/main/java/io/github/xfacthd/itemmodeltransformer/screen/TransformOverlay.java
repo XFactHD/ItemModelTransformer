@@ -1,7 +1,6 @@
 package io.github.xfacthd.itemmodeltransformer.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.mojang.blaze3d.platform.Window;
 import io.github.xfacthd.itemmodeltransformer.ItemModelTransformer;
 import io.github.xfacthd.itemmodeltransformer.mixin.AccessorItemStackRenderStateLayer;
 import io.github.xfacthd.itemmodeltransformer.util.Attribute;
@@ -30,12 +29,13 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.gui.GuiLayer;
 import net.neoforged.neoforge.common.util.Lazy;
 import org.joml.Vector3f;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.stream.Stream;
 
+// TODO:
+//  - Adjust default keys for inc/dec
 public final class TransformOverlay implements GuiLayer {
     private static final ItemDisplayContext[] CONTEXTS = ItemDisplayContext.values();
     private static final ItemStackRenderState SCRATCH_RENDER_STATE = new ItemStackRenderState();
@@ -46,12 +46,6 @@ public final class TransformOverlay implements GuiLayer {
     private static final int HEIGHT_BASE = (LINE_HEIGHT * 2 + LINE_PADDING) * LINE_COUNT + LINE_HEIGHT;
     private static final int HEIGHT_USAGE = HEIGHT_BASE + (LINE_HEIGHT * 15);
     private static final int TOOLTIP_DIFF = 4;
-    private static final int KEY_LEFT_SHIFT = GLFW.GLFW_KEY_LEFT_SHIFT;
-    private static final int KEY_RIGHT_SHIFT = GLFW.GLFW_KEY_RIGHT_SHIFT;
-    private static final int KEY_LEFT_CTRL = GLFW.GLFW_KEY_LEFT_CONTROL;
-    private static final int KEY_RIGHT_CTRL = GLFW.GLFW_KEY_RIGHT_CONTROL;
-    private static final int KEY_LEFT_ALT = GLFW.GLFW_KEY_LEFT_ALT;
-    private static final int KEY_RIGHT_ALT = GLFW.GLFW_KEY_RIGHT_ALT;
     private static final Component DUMMY_VECTOR_PRINT = Utils.printVector(new Vector3f(), false, 0);
     private static final Component DESC_CAT_TYPE = Component.translatable("desc.itemmodeltransformer.category.type");
     private static final Component DESC_CAT_ROTATION = Component.translatable("desc.itemmodeltransformer.category.rotation");
@@ -260,10 +254,9 @@ public final class TransformOverlay implements GuiLayer {
             return;
         }
 
-        Window window = Minecraft.getInstance().getWindow();
-        shift = InputConstants.isKeyDown(window, KEY_LEFT_SHIFT) || InputConstants.isKeyDown(window, KEY_RIGHT_SHIFT);
-        ctrl = InputConstants.isKeyDown(window, KEY_LEFT_CTRL) || InputConstants.isKeyDown(window, KEY_RIGHT_CTRL);
-        alt = InputConstants.isKeyDown(window, KEY_LEFT_ALT) || InputConstants.isKeyDown(window, KEY_RIGHT_ALT);
+        shift = InputConstants.isKeyDown(InputConstants.KEY_LSHIFT) || InputConstants.isKeyDown(InputConstants.KEY_RSHIFT);
+        ctrl = InputConstants.isKeyDown(InputConstants.KEY_LCONTROL) || InputConstants.isKeyDown(InputConstants.KEY_RCONTROL);
+        alt = InputConstants.isKeyDown(InputConstants.KEY_LALT) || InputConstants.isKeyDown(InputConstants.KEY_RALT);
 
         if (wasClicked(ItemModelTransformer.KEY_PREV_CATEGORY)) {
             line = Mth.positiveModulo(line - 1, LINE_COUNT);

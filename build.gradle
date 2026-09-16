@@ -1,11 +1,11 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.141'
+    id 'net.neoforged.moddev' version '2.0.147'
 }
 
 version = mod_version
-group = "xfacthd.itemmodeltransformer"
+group = "io.github.xfacthd.itemmodeltransformer"
 
 base {
     archivesName = "itemmodeltransformer"
@@ -18,7 +18,6 @@ neoForge {
 
     runs {
         configureEach {
-            //systemProperty 'forge.logging.markers', 'REGISTRIES'
             systemProperty 'terminal.ansi', 'true'
 
             logLevel = org.slf4j.event.Level.DEBUG
