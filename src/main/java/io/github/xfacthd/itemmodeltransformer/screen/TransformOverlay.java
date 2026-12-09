@@ -7,7 +7,6 @@ import io.github.xfacthd.itemmodeltransformer.util.Attribute;
 import io.github.xfacthd.itemmodeltransformer.util.TransformHolder;
 import io.github.xfacthd.itemmodeltransformer.util.TransformPrinter;
 import io.github.xfacthd.itemmodeltransformer.util.Utils;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -100,7 +99,7 @@ public final class TransformOverlay implements GuiLayer {
     private static boolean alt = false;
 
     @Override
-    public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphicsExtractor graphics) {
         if (!enabled) {
             return;
         }

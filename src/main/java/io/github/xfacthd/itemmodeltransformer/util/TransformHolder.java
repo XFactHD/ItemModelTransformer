@@ -35,7 +35,7 @@ public final class TransformHolder {
         if (attrib.isWrap()) {
             component = Mth.positiveModulo(component, attrib.getRange());
         } else {
-            component = Mth.clamp(component, -attrib.getRange(), attrib.getRange());
+            component = Math.clamp(component, -attrib.getRange(), attrib.getRange());
         }
         ((Vector3f) vec).setComponent(element, component);
 
