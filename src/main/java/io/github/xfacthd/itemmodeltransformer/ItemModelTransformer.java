@@ -11,7 +11,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.Lazy;
@@ -60,7 +60,7 @@ public final class ItemModelTransformer {
         event.register(KEY_TOGGLE_USAGE.get());
     }
 
-    private static void onRegisterGuiOverlays(final RegisterGuiLayersEvent event) {
+    private static void onRegisterGuiOverlays(final RegisterHudLayersEvent event) {
         event.registerAboveAll(Utils.rl("transform_editor"), new TransformOverlay());
     }
 

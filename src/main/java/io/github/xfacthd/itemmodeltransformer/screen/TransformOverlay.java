@@ -25,7 +25,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 import net.neoforged.neoforge.common.util.Lazy;
 import org.joml.Vector3f;
 
@@ -35,7 +35,7 @@ import java.util.stream.Stream;
 
 // TODO:
 //  - Adjust default keys for inc/dec
-public final class TransformOverlay implements GuiLayer {
+public final class TransformOverlay implements HudLayer {
     private static final ItemDisplayContext[] CONTEXTS = ItemDisplayContext.values();
     private static final ItemStackRenderState SCRATCH_RENDER_STATE = new ItemStackRenderState();
     private static final int LINE_COUNT = 5;
